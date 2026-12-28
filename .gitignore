@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env
+.env.local
+.env*.local
+.vercel
+.DS_Store
+.zcode-site
+.zcode-site.json
+*.tsbuildinfo
