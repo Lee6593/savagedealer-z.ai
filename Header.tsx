@@ -1,0 +1,54 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useCart } from "@/lib/cart";
+import { STORE } from "@/lib/config";
+
+export default function Header() {
+  const { count, open } = useCart();
+  const pathname = usePathname();
+
+  const links = [
+    { href: "/", label: "Shop" },
+    { href: "/about", label: "About" },
+    { href: "/faq", label: "FAQ" },
+  ];
+
+  return (
+    <header className="site-header">
+      <div className="container header-inner">
+        <Link href="/" className="logo" aria-label={`${STORE.name} home`}>
+          <span className="logo-mark">SD</span>
+          <span className="logo-text">{STORE.name}</span>
+        </Link>
+
+        <nav className="nav" aria-label="Main navigation">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={pathname === l.href ? "active" : undefined}
+            >
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+
+        <button
+          className="cart-button"
+          onClick={open}
+          aria-label={`Open cart, ${count} items`}
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          Cart
+          {count > 0 && <span className="cart-count">{count}</span>}
+        </button>
+      </div>
+    </header>
+  );
+}
